@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>taptym: браслеты, которые открывает телефон</title>
+<meta name="description" content="Браслеты, брелоки и подвесы с NFC. Коснитесь телефоном, и откроется письмо, песня, фото или ваш профиль. Бишкек.">
+<meta name="theme-color" content="#ff8fb8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Unbounded:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><script src="/film-gate.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/" aria-label="taptym, на главную">tap<i>tym</i></a>
+  <nav><a href="#catalog">Рисунки</a><a href="#builder">Собрать свой</a><a href="#magnet">Пары</a><a href="#pack">Упаковка</a></nav>
+  <button class="btn" id="cartBtn">Корзина <span class="num" id="cartN">0</span></button>
+</div></header>
+
+<main>
+<div class="only-film">
+  <div id="backdrop"><div class="word" aria-hidden="true"><p><i>к</i><i>о</i><i>с</i><i>н</i><i>и</i><i>с</i><i>ь</i></p></div><div class="word" aria-hidden="true"><p><i>ч</i><i>и</i><i>п</i></p></div><div class="word" aria-hidden="true"><p><i>о</i><i>т</i><i>к</i><i>р</i><i>о</i><i>й</i></p></div><div class="word" aria-hidden="true"><p><i>х</i><i>в</i><i>а</i><i>т</i><i>а</i><i>й</i></p></div></div>
+  <canvas id="film" aria-hidden="true"></canvas>
+  <section class="act" id="a1"><div class="ui">
+    <div class="low">
+      <div><h1><span class="sr">Коснись, </span>и&nbsp;откроется твоё</h1><p>Бусина с чипом внутри. Телефон рядом, и&nbsp;открывается письмо, песня или фото.</p></div>
+      <div class="row"><a class="btn" href="#builder">Собрать свой</a></div>
+    </div>
+    <div class="hint" id="hint">Потяните браслет в сторону</div>
+  </div></section>
+  <section class="act" id="a2"><div class="ui">
+    <div class="side"><h2>Внутри чип и&nbsp;магниты</h2><p>Ни батарейки, ни зарядки. Чип просыпается от самого телефона.</p></div>
+    <div class="tag" id="t0"><div><b>Крышка</b><span>печать в два цвета</span></div></div>
+    <div class="tag" id="t1"><div><b>NFC-чип</b><span>хранит вашу ссылку</span></div></div>
+    <div class="tag" id="t2"><div><b>Магниты</b><span>сцепляют пару</span></div></div>
+    <div class="tag" id="t3"><div><b>Основание</b><span>сквозь него идёт шнур</span></div></div>
+  </div></section>
+  <section class="act" id="a3"><div class="ui">
+    <div class="side"><h2 class="sr">Что откроется, решаете вы</h2><ol class="steps" id="steps">
+      <li><b>Письмо</b><span>Текст и фото для одного человека</span></li>
+      <li><b>Дни вместе</b><span>Счётчик, который растёт сам</span></li>
+      <li><b>Профиль</b><span>Любая ссылка вместо визитки</span></li>
+      <li><b>Песня</b><span>Ваш трек в любом сервисе</span></li>
+    </ol></div>
+  </div></section>
+  <section class="act" id="a4"><div class="ui">
+    <div class="low"><div><h2>Берите руками</h2><p id="picked">Хватайте, бросайте, выбирайте. Коснитесь бусины, чтобы взять её рисунок и цвет.</p></div>
+    <div class="row"><button class="btn" id="take" hidden></button><button class="btn light" id="toss">Подбросить</button></div></div>
+  </div></section>
+</div>
+
+<div class="after">
+<div class="hero plain">
+  <picture><source media="(max-width: 760px)" srcset="/img/photo/hero-tall.webp"><img src="/img/photo/hero.webp" alt="Два браслета, чёрный и жемчужный: их бусины сцепились и сложились в красное сердце" fetchpriority="high"></picture>
+  <div class="say"><div class="wrap">
+    <h1>Коснись, и&nbsp;откроется твоё</h1>
+    <p>Бусина с чипом внутри. Телефон рядом, и открывается письмо, песня или фото.</p>
+    <div class="row"><a class="btn" href="#builder">Собрать свой</a><a class="btn light" href="#magnet">Пары на магните</a></div>
+  </div></div>
+</div>
+
+<section class="blue plain"><div class="wrap opens">
+  <div>
+    <h2>Что откроется, решаете вы</h2>
+    <div class="pick" role="tablist" aria-label="Что откроется" id="openPick"></div>
+  </div>
+  <div class="tapshot"><img src="/img/photo/tap.webp?v=2" loading="lazy" alt="Телефон подносят к розовой бусине с письмом"><div class="screen" id="openScreen" role="tabpanel"></div></div>
+</div></section>
+
+<section id="catalog"><div class="wrap">
+  <h2>Выбирайте рисунок</h2>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="builder"><div class="wrap builder">
+  <div class="stage">
+    <canvas id="view" aria-label="3D-вид вашего изделия, его можно вращать"></canvas>
+    <div class="zoom opt" id="zoom"><button data-z="bead" aria-pressed="true">Бусина</button><button data-z="all" aria-pressed="false">Целиком</button></div>
+  </div>
+  <form class="form" id="form">
+    <h2>Соберите свой</h2>
+    <fieldset><legend>Рисунок</legend><div class="pics" id="pics"></div></fieldset>
+    <div class="sides" id="sides"></div>
+    <fieldset id="fmtBox"><legend>Как носить</legend><div class="opt" id="fmt"></div></fieldset>
+    <fieldset><legend>Упаковка</legend><div class="opt" id="packs"></div></fieldset>
+    <div class="buy"><div class="price num" id="price"></div><button class="btn" id="add" type="button">В корзину</button><p class="err" id="addErr" role="alert"></p></div>
+  </form>
+</div></section>
+
+<section id="magnet" class="bleed">
+  <img src="/img/photo/two-hands.webp" loading="lazy" alt="Два браслета лежат на столе, половинки сердца сложились">
+  <div>
+    <h2>Сени таптым</h2>
+    <p>По-кыргызски «я нашёл тебя». В боку каждой бусины два маленьких магнита. Сложите браслеты рядом, и половинки станут одной картинкой. У каждого своя метка и своё послание.</p>
+    <img class="inside" src="/img/scene-magnet.webp" width="1600" height="1000" loading="lazy" alt="Бусины в разрезе: крышка, NFC-метка, два магнита сбоку и основание">
+    <p class="row"><button class="btn" data-go="p-heart">Собрать пару</button></p>
+  </div>
+</section>
+
+<section id="wear"><div class="wrap">
+  <h2>На руке, на ключах, на телефоне</h2>
+  <div class="shots" style="--n:4" id="wearShots"></div>
+</div></section>
+
+<div class="reveal only-film"><img src="/img/photo/hero.webp" loading="lazy" alt="Два браслета, чёрный и жемчужный, сцепились бусинами в одно сердце"></div>
+<div class="band" aria-hidden="true"><div><span>коснись</span><img src="/img/photo/thumb-face.webp" alt=""><span>taptym</span><img src="/img/photo/thumb-heart.webp" alt=""><span>таптым</span><img src="/img/photo/thumb-bolt.webp" alt=""><span>коснись</span><img src="/img/photo/thumb-face.webp" alt=""><span>taptym</span><img src="/img/photo/thumb-heart.webp" alt=""><span>таптым</span><img src="/img/photo/thumb-bolt.webp" alt=""><span>коснись</span><img src="/img/photo/thumb-face.webp" alt=""><span>taptym</span><img src="/img/photo/thumb-heart.webp" alt=""><span>таптым</span><img src="/img/photo/thumb-bolt.webp" alt=""><span>коснись</span><img src="/img/photo/thumb-face.webp" alt=""><span>taptym</span><img src="/img/photo/thumb-heart.webp" alt=""><span>таптым</span><img src="/img/photo/thumb-bolt.webp" alt=""></div></div>
+
+<section class="bleed" style="background:var(--red);color:#fff">
+  <div>
+    <h2>Улыбка подойдёт всем</h2>
+    <p>Другу, маме, коллеге или себе. Выберите цвет, а что откроется по касанию, решите потом.</p>
+    <p class="row"><button class="btn light" data-go="face">Собрать улыбку</button></p>
+  </div>
+  <img src="/img/photo/faces.webp" loading="lazy" alt="Пять бусин в ряд с одной улыбкой: белая, жёлтая, розовая, чёрная и синяя">
+</section>
+
+<section id="pack"><div class="wrap">
+  <h2>Сразу в подарок</h2>
+  <div class="shots" style="--n:3" id="packShots"></div>
+</div></section>
+
+<section class="bleed" style="background:var(--yellow)">
+  <img src="/img/photo/gift-hands.webp" loading="lazy" alt="Открытую коробку с браслетом передают из рук в руки">
+  <div>
+    <h2>Вопросы</h2>
+    <div class="faq">
+<details><summary>Нужно ли приложение?</summary><p>Нет. На iPhone XS и новее ссылка появляется сама, если экран разблокирован. На Android включите NFC и коснитесь серединой задней крышки.</p></details>
+<details><summary>Можно поменять то, что открывается?</summary><p>Да, сколько угодно раз. Коснитесь бусины, откройте настройку и введите PIN с карточки из упаковки.</p></details>
+<details><summary>Его надо заряжать?</summary><p>Нет. Чип питается от телефона в момент касания.</p></details>
+<details><summary>Можно ли мочить?</summary><p>От брызг ничего не случится. Для душа, бассейна и сауны лучше снять.</p></details>
+<details><summary>Подходит ли детям?</summary><p>Пары с магнитами только для взрослых и подростков с 14 лет: магниты опасно глотать. Мелкие бусины не давайте детям младше 3 лет.</p></details>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><div class="huge" aria-hidden="true">tap<i>tym</i></div><p>Бишкек. Tap по-английски «коснись», «таптым» по-кыргызски «я нашёл». Фотографии на сайте: визуализация изделий.</p></div></footer>
+
+<dialog class="cart" id="cart" aria-label="Корзина"><div class="in">
+  <div class="bar"><h2>Корзина</h2><button class="x" id="closeCart" aria-label="Закрыть">×</button></div>
+  <div id="lines" style="display:grid;gap:16px"></div>
+  <form id="order" style="padding:0" novalidate>
+    <div><label class="lbl" for="oname">Имя</label><input id="oname" name="name" autocomplete="name" required></div>
+    <div><label class="lbl" for="ophone">Телефон с WhatsApp</label><input id="ophone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0555 123 456" required></div>
+    <div><label class="lbl" for="odel">Доставка</label><select id="odel" name="delivery"></select></div>
+    <div id="addrBox"><label class="lbl" for="oaddr">Адрес</label><input id="oaddr" name="address" autocomplete="street-address"></div>
+    <div><label class="lbl" for="ocom">Комментарий</label><input id="ocom" name="comment"></div>
+    <div class="sum"><span>Итого</span><span class="num" id="total"></span></div>
+    <p class="err" id="orderErr" role="alert"></p>
+    <button class="btn" type="submit">Оформить заказ</button>
+    <p class="muted" id="payNote"></p>
+  </form>
+</div></dialog>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

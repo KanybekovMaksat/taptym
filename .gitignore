@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+node_modules/
+.env*
+
+# заказы, база и пароль админки
+shop/data/
+
+# старые версии фото
+guide/photo/old/
